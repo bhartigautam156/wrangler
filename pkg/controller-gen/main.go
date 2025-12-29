@@ -326,9 +326,8 @@ func generateOpenAPI(groups map[string]bool, customArgs *cgargs.CustomArgs) erro
 	}
 
 	getTargets := func(context *generator.Context) []generator.Target {
-		return oa.GetTargets(context, openAPIArgs)
+		return oa.GetOpenAPITargets(context, openAPIArgs, nil)
 	}
-
 	return gengo.Execute(
 		oa.NameSystems(),
 		oa.DefaultNameSystem(),
